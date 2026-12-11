@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1)=1",
+      "id": "initial-value",
+      "lean_fragment": "      | 1 => 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(1)=1,\\qquad a(n+1)=a(n)+\\#\\{k\\in\\{1,\\ldots,n\\}\\mid a(k)\\text{ is a perfect square}\\}\\qquad(n\\ge 1).$$",
+      "id": "square-counting-step",
+      "lean_fragment": "  letI squareDecidable : (n : ℕ) → Decidable (IsSquare n) := fun n =>\n    decidable_of_iff (Nat.sqrt n * Nat.sqrt n = n) (by\n      simpa only [IsSquare, eq_comm] using (Nat.exists_mul_self n).symm)\n  let a : ℕ → ℕ := fun n =>\n    Nat.strongRec (motive := fun _ => ℕ) (fun n rec =>\n      match n with\n      | 0 => 0\n      | 1 => 1\n      | j + 2 =>\n          rec (j + 1) (by omega) +\n            ((Finset.Icc 1 (j + 1)).filter fun k =>\n              IsSquare (if hk : k < j + 2 then rec k hk else 0)).card) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $m$ and $n$ are positive integers.",
+      "id": "positive-root-and-index",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m →\n    ((∃ n : ℕ, 1 ≤ n ∧ a n = m ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $m$, its square occurs in the sequence exactly when $m$ is not divisible by $3$.\n\n$$\\bigl(\\exists n\\in\\mathbb{Z}_{>0},\\ a(n)=m^2\\bigr)\\quad\\Longleftrightarrow\\quad 3\\nmid m.$$",
+      "id": "square-value-characterization",
+      "lean_fragment": "  ∀ m : ℕ, 1 ≤ m →\n    ((∃ n : ℕ, 1 ≤ n ∧ a n = m ^ 2) ↔ m % 3 ≠ 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b9a29dca7d2ab6097e4156aa1c3bf351a37ea3cc",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the initial term, the inclusive count, and both directions of the classification. A positive root has its square in the sequence exactly when three does not divide the root.",
+      "credit": "OEIS credits the entry to Reinhard Zumkeller and leaves the first comment unsigned. Vladeta Jovovic signed the adjacent square-index assertion and square-term formulas. Trureturing later formalized the square-value conjecture in Lean in Blueprint Theorem 1.3.",
+      "motivation": "The recurrence increases by the number of square terms seen through the current index. The OEIS conjecture asks which positive squares appear anywhere in the resulting sequence.",
+      "statement": "Prove that for every positive integer $m$, its square occurs in the sequence exactly when $m$ is not divisible by $3$.\n\n$$\\bigl(\\exists n\\in\\mathbb{Z}_{>0},\\ a(n)=m^2\\bigr)\\quad\\Longleftrightarrow\\quad 3\\nmid m.$$",
+      "title": "Square values in Zumkeller’s square-counting recurrence"
+    },
+    "zh": {
+      "contribution": "冻结命题给出首项和包含当前项的计数规则，并保留分类的两个方向。一个正整数的平方出现在数列中，当且仅当该正整数不能被三整除。",
+      "credit": "OEIS 将该条目署给 Reinhard Zumkeller，第一条评论未单独署名。相邻的平方项下标断言和平方项公式由 Vladeta Jovovic 署名。Trureturing 后来在 Blueprint 定理 1.3 中登记了平方值猜想的 Lean 证明。",
+      "motivation": "这个递推数列的增量是截至当前下标已经出现的完全平方数项数。OEIS 的猜想询问哪些正整数的平方会出现在数列中。",
+      "statement": "证明对每个正整数 $m$，其平方在该数列中出现，当且仅当 $m$ 不被 $3$ 整除。\n\n$$\\bigl(\\exists n\\in\\mathbb{Z}_{>0},\\ a(n)=m^2\\bigr)\\quad\\Longleftrightarrow\\quad 3\\nmid m.$$",
+      "title": "Zumkeller 平方计数递推数列中的平方值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-220927-46EE-SquareValuesInZumkellerSquareCountingRecurrence",
+  "review_scope": {
+    "boundary_cases": "The first term is one and contributes to the very first count. The sentinel at zero is outside the counted interval and the admissible witnesses.",
+    "correspondence": {
+      "conclusion": "The square of each positive root occurs if and only if the root has nonzero remainder on division by three.",
+      "correspondence": "The frozen manuscript makes the attained-value reading explicit. The Lean natural-number guards, closed interval, square predicate, equality, and remainder test preserve that reading.",
+      "definitions": "The first term is one. At each step the increment counts indices of square terms from index one through the current index, inclusive.",
+      "hypotheses": "The root is a positive integer, and any index witnessing its square is also a positive integer in the fixed sequence.",
+      "reviewer": "site-review-L5vGkMl1nkWKj8JsK_rgyLvtJe-KgK-Q9KRzpK1UEKM",
+      "scope": "The target covers the full first comment. The separately signed square-position assertion and formulas describe other properties of the same sequence.",
+      "source_statement": "The sequence name defines the recurrence, and the first comment of OEIS A097602 asks which positive squares occur."
+    },
+    "dependencies": "The definition uses natural-number strong recursion, a closed finite interval, and the natural square-root characterization of the square predicate. The proposition adds no external mathematical hypothesis.",
+    "domains": "The sequence is one-based with positive integer values. Lean represents the values, indices, and roots by natural numbers, with positivity enforced on the relevant indices and roots.",
+    "nonvacuity": "The first term witnesses the square of one, the fourth term witnesses the square of two, and positive multiples of three form the excluded class.",
+    "preparer": "site-publication-b9a29dca7d2ab6097e4156aa1c3bf351a37ea3cc",
+    "reviewer": "site-review-L5vGkMl1nkWKj8JsK_rgyLvtJe-KgK-Q9KRzpK1UEKM",
+    "source_sha256": "b0cf9a54de64aa8395737260b65b4f74850d3058935185372c542931f2fd18dd",
+    "target_digest": "98e7ce54d1bded55fbf76e62422ad1bb1443592c2905b30289b74365ee845612"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Reinhard Zumkeller"
+    ],
+    "locator": "OEIS A097602, COMMENTS, first item (the square-value conjecture)",
+    "path": "README.md",
+    "prior_credit": "OEIS credits Reinhard Zumkeller as the entry author. The first comment is unsigned. Vladeta Jovovic is separately credited for the square-position assertion and the two square-term formulas. Trureturing gives a Lean proof of the square-value conjecture.",
+    "revision": "b9a29dca7d2ab6097e4156aa1c3bf351a37ea3cc",
+    "sha256": "b0cf9a54de64aa8395737260b65b4f74850d3058935185372c542931f2fd18dd"
+  },
+  "source_digest": "b0cf9a54de64aa8395737260b65b4f74850d3058935185372c542931f2fd18dd",
+  "sources": {
+    "README.md": {
+      "sha256": "b0cf9a54de64aa8395737260b65b4f74850d3058935185372c542931f2fd18dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\ndef wishpool_target_prop : Prop :=\n  letI squareDecidable : (n : ℕ) → Decidable (IsSquare n) := fun n =>\n    decidable_of_iff (Nat.sqrt n * Nat.sqrt n = n) (by\n      simpa only [IsSquare, eq_comm] using (Nat.exists_mul_self n).symm)\n  let a : ℕ → ℕ := fun n =>\n    Nat.strongRec (motive := fun _ => ℕ) (fun n rec =>\n      match n with\n      | 0 => 0\n      | 1 => 1\n      | j + 2 =>\n          rec (j + 1) (by omega) +\n            ((Finset.Icc 1 (j + 1)).filter fun k =>\n              IsSquare (if hk : k < j + 2 then rec k hk else 0)).card) n\n  ∀ m : ℕ, 1 ≤ m →\n    ((∃ n : ℕ, 1 ≤ n ∧ a n = m ^ 2) ↔ m % 3 ≠ 0)\n",
+    "state": "preparing",
+    "target_digest": "98e7ce54d1bded55fbf76e62422ad1bb1443592c2905b30289b74365ee845612"
+  },
+  "target_id": "proposition"
+}

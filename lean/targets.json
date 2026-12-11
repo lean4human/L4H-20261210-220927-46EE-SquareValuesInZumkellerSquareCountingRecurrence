@@ -24,6 +24,30 @@
           "value": "这个结论完整刻画了平方计数递推数列中出现的平方值。它们恰好是正平方根不被三整除的完全平方数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first term is one and contributes to the very first count. The sentinel at zero is outside the counted interval and the admissible witnesses.",
+        "correspondence": {
+          "conclusion": "The square of each positive root occurs if and only if the root has nonzero remainder on division by three.",
+          "correspondence": "The frozen manuscript makes the attained-value reading explicit. The Lean natural-number guards, closed interval, square predicate, equality, and remainder test preserve that reading.",
+          "definitions": "The first term is one. At each step the increment counts indices of square terms from index one through the current index, inclusive.",
+          "hypotheses": "The root is a positive integer, and any index witnessing its square is also a positive integer in the fixed sequence.",
+          "reviewer": "site-review-L5vGkMl1nkWKj8JsK_rgyLvtJe-KgK-Q9KRzpK1UEKM",
+          "scope": "The target covers the full first comment. The separately signed square-position assertion and formulas describe other properties of the same sequence.",
+          "source_statement": "The sequence name defines the recurrence, and the first comment of OEIS A097602 asks which positive squares occur."
+        },
+        "dependencies": "The definition uses natural-number strong recursion, a closed finite interval, and the natural square-root characterization of the square predicate. The proposition adds no external mathematical hypothesis.",
+        "domains": "The sequence is one-based with positive integer values. Lean represents the values, indices, and roots by natural numbers, with positivity enforced on the relevant indices and roots.",
+        "evidence": {
+          "audit_sha256": "7c3fb3eabc011e6ae3c5625a707d225d9ea812301e22b0253f0a29fa1c20c82b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8df533a0952d9985c99be91f4e43d5615da964a11f7abf957b4ee5be1dff4508"
+        },
+        "nonvacuity": "The first term witnesses the square of one, the fourth term witnesses the square of two, and positive multiples of three form the excluded class.",
+        "preparer": "site-publication-b9a29dca7d2ab6097e4156aa1c3bf351a37ea3cc",
+        "reviewer": "site-review-L5vGkMl1nkWKj8JsK_rgyLvtJe-KgK-Q9KRzpK1UEKM",
+        "source_sha256": "b0cf9a54de64aa8395737260b65b4f74850d3058935185372c542931f2fd18dd",
+        "target_digest": "98e7ce54d1bded55fbf76e62422ad1bb1443592c2905b30289b74365ee845612"
+      },
       "source": {
         "authors": [
           "Reinhard Zumkeller"
@@ -34,7 +58,7 @@
         "revision": "b9a29dca7d2ab6097e4156aa1c3bf351a37ea3cc",
         "sha256": "b0cf9a54de64aa8395737260b65b4f74850d3058935185372c542931f2fd18dd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "98e7ce54d1bded55fbf76e62422ad1bb1443592c2905b30289b74365ee845612"
     }
   }

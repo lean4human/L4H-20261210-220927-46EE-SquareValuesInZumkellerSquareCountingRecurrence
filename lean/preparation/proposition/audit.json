@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index-zero branch totalizes the Lean function outside the one-based OEIS sequence.",
+      "clause": "initial-value",
+      "conclusion": "The branch for index one returns one, matching the initial condition in the sequence name.",
+      "definitions": "The constant one is the base value of the same natural-number sequence defined by the recursive branches.",
+      "dependencies": "The recursive step takes this base value and counts it because one is a perfect square.",
+      "hypotheses": "The initial condition is built into the sequence definition, so the proposition needs no separate sequence parameter.",
+      "nonvacuity": "Index one is in the source domain and witnesses attainment of the square of one.",
+      "quantifiers": "The source fixes the value of the single term at positive index one.",
+      "scope_and_credit": "The base value comes from Reinhard Zumkeller’s OEIS sequence name and is repeated in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first step the interval contains exactly index one, which contributes to the count. Index zero lies outside every such interval.",
+      "clause": "square-counting-step",
+      "conclusion": "Adding the cardinality of the filtered interval to the current term gives the next term, as in the OEIS indicator sum.",
+      "definitions": "The filtered interval counts indices whose values satisfy the natural-number square predicate, decided by squaring the natural square root.",
+      "dependencies": "The strong recursion reads earlier values of the same sequence. Its square-root test decides the square predicate without adding a mathematical assumption.",
+      "hypotheses": "At output index j plus two, every index in the closed interval is strictly earlier and satisfies the strong-recurrence guard.",
+      "nonvacuity": "The interval always contains index one, whose value is a square. All positive-index values are positive by the initial value and nonnegative increments.",
+      "quantifiers": "The recurrence advances from each positive index, and the count ranges over every index from one through that index.",
+      "scope_and_credit": "The OEIS name and Zumkeller’s later indicator-sum formula support the inclusive count. Jovovic’s adjacent formulas concern particular terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root lower bound starts at one, and the index guard keeps the index-zero sentinel outside the witnesses.",
+      "clause": "positive-root-and-index",
+      "conclusion": "The statement asks whether the square of each positive root occurs at some positive index of the fixed sequence.",
+      "definitions": "Natural numbers guarded by lower bounds of one represent the positive roots and positive sequence indices in the manuscript.",
+      "dependencies": "The quantifiers refer to the sequence fixed by the base value and the inclusive square-counting recurrence.",
+      "hypotheses": "The root lower bound scopes over the entire equivalence, while the index lower bound is part of the witness condition.",
+      "nonvacuity": "Root one and index one are admissible and give the square one. The explicit initial term makes the attained-value reading concrete.",
+      "quantifiers": "The bound root is universal, and the index witnessing attainment is existential within the resulting equivalence.",
+      "scope_and_credit": "The opening OEIS comment is an attained-value conjecture credited at entry level to Reinhard Zumkeller. Its compact wording leaves the index implicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Remainders one and two are the permitted root classes, with roots one and two as the first examples. The equivalence excludes roots of remainder zero.",
+      "clause": "square-value-characterization",
+      "conclusion": "An attained square has root of nonzero remainder, and a positive root of nonzero remainder has a positive-index witness.",
+      "definitions": "The square is the second natural-number power of the root. A nonzero remainder modulo three is equivalent to a positive remainder.",
+      "dependencies": "The claim is about all attained square values, independently of any finite table. The fixed Trureturing value theorem covers the entire equivalence.",
+      "hypotheses": "Both directions use the same fixed recurrence and the same positive-root domain.",
+      "nonvacuity": "The first and fourth terms attest to the two allowed residue classes. The excluded residue class contains positive roots, starting at three.",
+      "quantifiers": "For each positive root, occurrence at a positive index is equivalent to the stated condition on its remainder modulo three.",
+      "scope_and_credit": "The first OEIS comment supplies the conjecture. Jovovic is credited for the neighboring index assertion and square-term formulas, and Trureturing for the Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8df533a0952d9985c99be91f4e43d5615da964a11f7abf957b4ee5be1dff4508",
+  "repository": "lean4human/L4H-20261210-220927-46EE-SquareValuesInZumkellerSquareCountingRecurrence",
+  "reviewer_operation": "site-review-L5vGkMl1nkWKj8JsK_rgyLvtJe-KgK-Q9KRzpK1UEKM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS sequence name and its inclusive indicator-sum formula supply the initial value, the one-based recurrence, and the square-counting predicate. The first comment asks which squares occur. Read in context, each positive root has a positive-index witness exactly when its remainder modulo three is positive. The frozen manuscript and Lean target state this full equivalence with the same recurrence and domains. The separately attributed index assertion and square-term formulas are related results and add no hypothesis to the conjecture.",
+  "source_digest": "b0cf9a54de64aa8395737260b65b4f74850d3058935185372c542931f2fd18dd",
+  "target_id": "proposition"
+}
